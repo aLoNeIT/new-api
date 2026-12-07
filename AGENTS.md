@@ -25,6 +25,22 @@ This is an AI API gateway/proxy built with Go. It aggregates 40+ upstream AI pro
 - JavaScript task plugins live in `plugins/tasks/`, run through `pluginkit/` and `pkg/jsplugin/`, and integrate with host task polling and settlement.
 - `web/` is the React frontend (see `web/AGENTS.md`); `electron/` is the desktop wrapper.
 
+## Agent Files (on-demand)
+
+Files under `.agents/` are not auto-loaded. Read the matching file only when the task needs it.
+
+| Path | Read when |
+|---|---|
+| `.agents/rules/billing.md` | Billing work; the mandatory gate is defined under **Billing rules** below |
+| `.agents/skills/production-setup/SKILL.md` | Production site setup: model prices and tiered expressions, groups, channels, keys, auto-group routing, Chinese naming |
+| `.agents/skills/i18n-translate/SKILL.md` | Frontend locale keys and translations |
+| `.agents/skills/shadcn-ui/SKILL.md` | shadcn/ui components, composition, CLI, theming |
+| `.agents/skills/vercel-react-best-practices/SKILL.md` | React performance work in `web/` |
+| `.agents/github/CHECKS.md` | Before filing an issue or opening a PR; used with `ISSUE.md` / `PR.md` |
+| `.agents/github/ISSUE.md` / `PR.md` | Body templates for agent-created issues and PRs |
+
+Skills under `.agents/skills/` are not registered with the Skill tool; open `SKILL.md` directly and follow its reference index.
+
 ## Internationalization (i18n)
 
 ### Backend (`i18n/`)
