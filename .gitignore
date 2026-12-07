@@ -26,10 +26,15 @@ tiktoken_cache
 .plans
 .claude
 .cursor
+.tmp
 
 electron/node_modules
 electron/dist
 /data/
+deploy/data/
+# 部署证书不入库（本地自签与正式证书均忽略）
+deploy/nginx/ssl/*
+!deploy/nginx/ssl/.gitkeep
 .gomodcache/
 .gocache-temp
 .gopath
